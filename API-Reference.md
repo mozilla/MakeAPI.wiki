@@ -32,7 +32,7 @@ var makeapiTwo = new Make({
 
 Execute the search that has been built. Once the search data has been sent to the server, the make object will be cleared and ready to build another search.
 
->`callback` a function to execute when the server responds to a search request. The function must accept two parameters: `( error, makes )` - if nothing went wrong, error will be falsy, and makes matching your search will be passed as the second parameter.
+>`callback` a function to execute when the server responds to a search request. The function must accept two or three parameters: `( error, makes [, total ] )` - if nothing went wrong, error will be `null`, and makes matching your search will be passed as the second parameter. The optional third parameter is the total number of matched hits that Elastic Search found. This may be equal to or greater than the array of makes returned.
 
 ###Example###
 ```
@@ -45,6 +45,14 @@ makeapi.then(function( err, makes ) {
     // handle error case
   }
   // handle success!
+});
+
+// Executing `then` and passing in three parameters:
+makeapi.then(function( err, makes, total ) {
+  if( err ) {
+    // handle error
+  }
+  // total can be used to determine if there are more pages to be fetched (see the `page` function)
 });
 ```
 
